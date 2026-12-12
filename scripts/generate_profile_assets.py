@@ -201,7 +201,6 @@ def hero_svg(theme, avatar):
         f'<text x="980" y="250" text-anchor="end" font-size="220" font-weight="800" '
         f'fill="{theme["text"]}" opacity="0.03">T</text>',
         "</g>",
-        f'<circle cx="140" cy="130" r="74" fill="none" stroke="{theme["accent"]}" stroke-width="2.5"/>',
     ]
     if avatar:
         parts.append(
