@@ -5,15 +5,15 @@
       "private": true
     },
     {
+      "name": "Pudans",
+      "private": false
+    },
+    {
       "name": "Right-Hand",
       "private": false
     },
     {
       "name": "cuckoo4j",
-      "private": false
-    },
-    {
-      "name": "pudans",
       "private": false
     },
     {
@@ -23,7 +23,7 @@
   ],
   "stats": {
     "repos": 5,
-    "commits": 1358,
+    "commits": 1394,
     "languages": 11,
     "contributors": 2
   }
