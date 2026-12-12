@@ -29,6 +29,10 @@ jobs:
 
       - name: Generate assets
         env:
+          # The default GITHUB_TOKEN can only see the public repositories of the
+          # organization. PROFILE_STATS_TOKEN must be a token that can also read
+          # the private repositories.
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ORG: tolimsuite
         run: python3 scripts/generate_profile_assets.py

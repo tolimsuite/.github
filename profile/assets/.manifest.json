@@ -1,0 +1,30 @@
+{
+  "repos": [
+    {
+      "name": "BrainID",
+      "private": true
+    },
+    {
+      "name": "Right-Hand",
+      "private": false
+    },
+    {
+      "name": "cuckoo4j",
+      "private": false
+    },
+    {
+      "name": "pudans",
+      "private": false
+    },
+    {
+      "name": "spissatus4j",
+      "private": false
+    }
+  ],
+  "stats": {
+    "repos": 5,
+    "commits": 1357,
+    "languages": 11,
+    "contributors": 2
+  }
+}

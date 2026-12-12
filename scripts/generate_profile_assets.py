@@ -8,6 +8,7 @@ import json
 import math
 import os
 import re
+import shutil
 import sys
 import urllib.error
 import urllib.request
@@ -17,65 +18,33 @@ from pathlib import Path
 
 ORG = os.environ.get("GITHUB_ORG", "tolimsuite")
 API = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
-TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+TOKEN = (os.environ.get("PROFILE_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
 OUT = Path(__file__).resolve().parent.parent / "profile" / "assets"
+MANIFEST = OUT / ".manifest.json"
 EXCLUDED_REPOS = {".github", ".github-private"}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
 THEMES = {
     "light": {
-        "card": "#f6f8fa",
-        "border": "#d0d7de",
+        "card": "#ffffff",
+        "border": "#d1d9e0",
         "text": "#1f2328",
-        "muted": "#656d76",
+        "muted": "#59636e",
         "accent": "#0969da",
-        "accent2": "#8250df",
-        "glow1": "#38bdf8",
-        "glow2": "#a78bfa",
-        "hero_from": "#eef6ff",
-        "hero_to": "#f7f2ff",
-        "levels": ["#eaeef2", "#ccfbf1", "#5eead4", "#14b8a6", "#0f766e"],
+        "levels": ["#eff2f5", "#b6e3ff", "#54aeff", "#218bff", "#0969da"],
     },
     "dark": {
-        "card": "#161b22",
+        "card": "#0d1117",
         "border": "#30363d",
         "text": "#e6edf3",
-        "muted": "#8b949e",
-        "accent": "#58a6ff",
-        "accent2": "#bc8cff",
-        "glow1": "#22d3ee",
-        "glow2": "#8b5cf6",
-        "hero_from": "#0b1220",
-        "hero_to": "#171326",
-        "levels": ["#21262d", "#0f3d3a", "#115e59", "#14b8a6", "#5eead4"],
+        "muted": "#9198a1",
+        "accent": "#4493f8",
+        "levels": ["#161b22", "#0c2d6b", "#0d419d", "#1f6feb", "#58a6ff"],
     },
 }
 
-LANG_COLORS = {
-    "Java": "#b07219",
-    "Kotlin": "#A97BFF",
-    "Python": "#3572A5",
-    "TypeScript": "#3178c6",
-    "JavaScript": "#f1e05a",
-    "Go": "#00ADD8",
-    "Rust": "#dea584",
-    "Shell": "#89e051",
-    "C": "#555555",
-    "C++": "#f34b7d",
-    "C#": "#178600",
-    "HTML": "#e34c26",
-    "CSS": "#563d7c",
-    "Ruby": "#701516",
-    "Scala": "#c22d40",
-    "Swift": "#F05138",
-    "PHP": "#4F5D95",
-    "Vue": "#41b883",
-    "Dockerfile": "#384d54",
-    "Groovy": "#4298b8",
-    "Other": "#8b949e",
-}
-FALLBACK_COLORS = ["#6e7681", "#58a6ff", "#3fb950", "#d29922", "#f85149", "#a371f7"]
+SLICE_OPACITY = [1.0, 0.86, 0.72, 0.58, 0.45, 0.34]
 
 
 def headers():
@@ -114,7 +83,7 @@ def get_paged(path):
 
 
 def fetch_repos():
-    repos = get_paged(f"/orgs/{ORG}/repos?per_page=100&type=public&sort=updated")
+    repos = get_paged(f"/orgs/{ORG}/repos?per_page=100&type=all&sort=updated")
     return [repo for repo in repos if not repo.get("fork") and repo["name"] not in EXCLUDED_REPOS]
 
 
@@ -196,23 +165,14 @@ def svg_start(width, height, label):
     )
 
 
-def accent_defs(theme):
-    return (
-        '<defs><linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">'
-        f'<stop offset="0%" stop-color="{theme["accent"]}"/>'
-        f'<stop offset="100%" stop-color="{theme["accent2"]}"/>'
-        "</linearGradient></defs>"
-    )
-
-
 def font_style():
     return f"<style>text{{font-family:{FONT};}}</style>"
 
 
 def card_rect(theme, width, height):
     return (
-        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="18" '
-        f'fill="{theme["card"]}" stroke="url(#accent)" stroke-width="1.5"/>'
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" '
+        f'fill="{theme["card"]}" stroke="{theme["border"]}" stroke-width="1"/>'
     )
 
 
@@ -228,29 +188,20 @@ def hero_svg(theme, avatar):
     parts = [
         svg_start(width, height, "TOLIM Technologies"),
         "<defs>",
-        f'<linearGradient id="hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">'
-        f'<stop offset="0%" stop-color="{theme["hero_from"]}"/>'
-        f'<stop offset="100%" stop-color="{theme["hero_to"]}"/></linearGradient>',
-        f'<linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">'
-        f'<stop offset="0%" stop-color="{theme["accent"]}"/>'
-        f'<stop offset="55%" stop-color="{theme["accent2"]}"/>'
-        f'<stop offset="100%" stop-color="{theme["accent"]}"/></linearGradient>',
-        '<filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>',
         f'<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">'
-        f'<circle cx="1.5" cy="1.5" r="1.2" fill="{theme["text"]}" opacity="0.10"/></pattern>',
-        f'<clipPath id="hero-clip"><rect width="{width}" height="{height}" rx="24"/></clipPath>',
+        f'<circle cx="1.5" cy="1.5" r="1.2" fill="{theme["text"]}" opacity="0.06"/></pattern>',
+        f'<clipPath id="hero-clip"><rect width="{width}" height="{height}" rx="12"/></clipPath>',
         '<clipPath id="avatar-clip"><circle cx="140" cy="130" r="66"/></clipPath>',
         "</defs>",
         font_style(),
-        f'<rect width="{width}" height="{height}" rx="24" fill="url(#hero-bg)" stroke="{theme["border"]}"/>',
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" '
+        f'fill="{theme["card"]}" stroke="{theme["border"]}" stroke-width="1"/>',
         '<g clip-path="url(#hero-clip)">',
         f'<rect width="{width}" height="{height}" fill="url(#dots)"/>',
-        f'<circle cx="900" cy="20" r="150" fill="{theme["glow1"]}" opacity="0.18" filter="url(#blur)"/>',
-        f'<circle cx="760" cy="260" r="170" fill="{theme["glow2"]}" opacity="0.15" filter="url(#blur)"/>',
         f'<text x="980" y="250" text-anchor="end" font-size="220" font-weight="800" '
-        f'fill="{theme["text"]}" opacity="0.04">T</text>',
+        f'fill="{theme["text"]}" opacity="0.03">T</text>',
         "</g>",
-        f'<circle cx="140" cy="130" r="74" fill="none" stroke="url(#accent)" stroke-width="3"/>',
+        f'<circle cx="140" cy="130" r="74" fill="none" stroke="{theme["accent"]}" stroke-width="2.5"/>',
     ]
     if avatar:
         parts.append(
@@ -258,18 +209,18 @@ def hero_svg(theme, avatar):
             f'clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMid slice"/>'
         )
     else:
-        parts.append(f'<circle cx="140" cy="130" r="66" fill="url(#accent)"/>')
+        parts.append(f'<circle cx="140" cy="130" r="66" fill="{theme["accent"]}"/>')
         parts.append(
             f'<text x="140" y="147" text-anchor="middle" font-size="46" font-weight="700" '
-            f'fill="{theme["card"]}">T</text>'
+            'fill="#ffffff">T</text>'
         )
     parts += [
-        f'<text x="240" y="110" font-size="42" font-weight="700" fill="url(#accent)" '
+        f'<text x="240" y="110" font-size="42" font-weight="700" fill="{theme["text"]}" '
         f'letter-spacing="-1">TOLIM Technologies</text>',
         f'<text x="240" y="149" font-size="17" fill="{theme["text"]}">'
         "Secure by design. Delivered with care.</text>",
         f'<text x="240" y="177" font-size="15" fill="{theme["muted"]}">安全设计，可靠交付。</text>',
-        f'<rect x="240" y="199" width="210" height="28" rx="14" fill="{theme["card"]}" '
+        f'<rect x="240" y="199" width="210" height="28" rx="14" fill="none" '
         f'stroke="{theme["border"]}"/>',
         f'<text x="345" y="218" text-anchor="middle" font-size="10" letter-spacing="1.6" '
         f'fill="{theme["muted"]}">SECURE BY DESIGN</text>',
@@ -281,25 +232,27 @@ def hero_svg(theme, avatar):
 def stats_svg(theme, stats):
     width, height = 1000, 140
     cards = [
-        ("REPOSITORIES · 仓库", stats["repos"], theme["accent"]),
-        ("COMMITS · 提交", stats["commits"], theme["accent2"]),
-        ("LANGUAGES · 语言", stats["languages"], theme["glow1"]),
-        ("CONTRIBUTORS · 贡献者", stats["contributors"], theme["glow2"]),
+        ("REPOSITORIES · 仓库", stats["repos"]),
+        ("COMMITS · 提交 (12M)", stats["commits"]),
+        ("LANGUAGES · 语言", stats["languages"]),
+        ("CONTRIBUTORS · 贡献者", stats["contributors"]),
     ]
     parts = [
         svg_start(width, height, "TOLIM organization statistics"),
-        accent_defs(theme),
         font_style(),
     ]
     card_width, gap, top, card_height = 235, 10, 10, 120
-    for index, (label, value, color) in enumerate(cards):
+    for index, (label, value) in enumerate(cards):
         x = 10 + index * (card_width + gap)
         parts.append(
-            f'<rect x="{x + 0.75}" y="{top + 0.75}" width="{card_width - 1.5}" '
-            f'height="{card_height - 1.5}" rx="16" fill="{theme["card"]}" '
-            f'stroke="url(#accent)" stroke-width="1.5"/>'
+            f'<rect x="{x + 0.5}" y="{top + 0.5}" width="{card_width - 1}" '
+            f'height="{card_height - 1}" rx="10" fill="{theme["card"]}" '
+            f'stroke="{theme["border"]}" stroke-width="1"/>'
         )
-        parts.append(f'<rect x="{x + 20}" y="{top + 22}" width="34" height="4" rx="2" fill="{color}"/>')
+        parts.append(
+            f'<rect x="{x + 20}" y="{top + 22}" width="34" height="4" rx="2" '
+            f'fill="{theme["accent"]}"/>'
+        )
         parts.append(
             f'<text x="{x + 20}" y="{top + 72}" font-size="36" font-weight="700" '
             f'fill="{theme["text"]}">{value:,}</text>'
@@ -326,11 +279,10 @@ def heatmap_svg(counts, theme):
 
     parts = [
         svg_start(width, height, "Commit activity across TOLIM repositories over the last 12 months"),
-        accent_defs(theme),
         font_style(),
         card_rect(theme, width, height),
         section_title(theme, "Commit activity", "Last 12 months · 最近 12 个月"),
-        f'<rect x="850" y="20" width="126" height="24" rx="12" fill="{theme["card"]}" '
+        f'<rect x="850" y="20" width="126" height="24" rx="12" fill="none" '
         f'stroke="{theme["border"]}"/>',
         f'<text x="913" y="36" text-anchor="middle" font-size="9" letter-spacing="1.2" '
         f'fill="{theme["muted"]}">AUTO-UPDATED</text>',
@@ -390,6 +342,12 @@ def heatmap_svg(counts, theme):
     return "\n".join(parts)
 
 
+def slice_paint(theme, name, index):
+    if name == "Other":
+        return theme["muted"], 1.0
+    return theme["accent"], SLICE_OPACITY[index % len(SLICE_OPACITY)]
+
+
 def language_svg(lang_bytes, theme):
     width, height = 1000, 280
     items = sorted(lang_bytes.items(), key=lambda item: item[1], reverse=True)
@@ -404,12 +362,11 @@ def language_svg(lang_bytes, theme):
 
     parts = [
         svg_start(width, height, "Language distribution across TOLIM repositories"),
-        accent_defs(theme),
         font_style(),
         card_rect(theme, width, height),
         section_title(theme, "Languages", "Across all repositories · 全部仓库"),
-        f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{theme["border"]}" '
-        f'stroke-width="{stroke}" opacity="0.45"/>',
+        f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{theme["levels"][0]}" '
+        f'stroke-width="{stroke}"/>',
     ]
 
     if total:
@@ -419,11 +376,12 @@ def language_svg(lang_bytes, theme):
             share = value / total
             gap = 2 if len(top) > 1 else 0
             dash = max(share * circumference - gap, 0.5)
-            color = LANG_COLORS.get(name, FALLBACK_COLORS[index % len(FALLBACK_COLORS)])
+            color, opacity = slice_paint(theme, name, index)
             percentage = share * 100
             parts.append(
                 f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" '
-                f'stroke-width="{stroke}" stroke-dasharray="{dash:.2f} {circumference - dash:.2f}" '
+                f'stroke-opacity="{opacity}" stroke-width="{stroke}" '
+                f'stroke-dasharray="{dash:.2f} {circumference - dash:.2f}" '
                 f'stroke-dashoffset="{-offset:.2f}"><title>{html.escape(name)}: '
                 f"{percentage:.1f}%</title></circle>"
             )
@@ -439,9 +397,12 @@ def language_svg(lang_bytes, theme):
         )
         for index, (name, value) in enumerate(top):
             y = 92 + index * 26
-            color = LANG_COLORS.get(name, FALLBACK_COLORS[index % len(FALLBACK_COLORS)])
+            color, opacity = slice_paint(theme, name, index)
             percentage = value / total * 100
-            parts.append(f'<rect x="350" y="{y - 10}" width="12" height="12" rx="3" fill="{color}"/>')
+            parts.append(
+                f'<rect x="350" y="{y - 10}" width="12" height="12" rx="3" fill="{color}" '
+                f'fill-opacity="{opacity}"/>'
+            )
             parts.append(
                 f'<text x="372" y="{y}" font-size="13" fill="{theme["text"]}">'
                 f"{html.escape(name)}</text>"
@@ -474,12 +435,7 @@ def contributors_svg(theme, contributions, avatars):
         cy = start_y + size // 2 + row * step
         positions.append((index, login, count, cx, cy))
 
-    defs = [
-        "<defs>",
-        '<linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">'
-        f'<stop offset="0%" stop-color="{theme["accent"]}"/>'
-        f'<stop offset="100%" stop-color="{theme["accent2"]}"/></linearGradient>',
-    ]
+    defs = ["<defs>"]
     for index, login, count, cx, cy in positions:
         defs.append(
             f'<clipPath id="avatar-{index}"><circle cx="{cx}" cy="{cy}" '
@@ -500,7 +456,7 @@ def contributors_svg(theme, contributions, avatars):
             parts.append(f'<g><title>{html.escape(login)} · {count} contributions</title>')
             parts.append(
                 f'<circle cx="{cx}" cy="{cy}" r="{size // 2 + 2}" fill="none" '
-                f'stroke="url(#accent)" stroke-width="1.5" opacity="0.8"/>'
+                f'stroke="{theme["accent"]}" stroke-opacity="0.6" stroke-width="1.5"/>'
             )
             avatar = avatars.get(login)
             if avatar:
@@ -560,6 +516,54 @@ def update_readme_assets(version):
         print(f"wrote {readme}")
 
 
+def load_manifest():
+    try:
+        return json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def check_private_access(previous, repos):
+    if not previous:
+        return
+    visible = {repo["name"] for repo in repos}
+    missing = sorted(
+        item.get("name")
+        for item in previous.get("repos", [])
+        if item.get("private") and item.get("name") not in visible
+    )
+    if missing:
+        raise SystemExit(
+            "Private repositories are not visible to this token: "
+            + ", ".join(str(name) for name in missing)
+            + "\nConfigure the PROFILE_STATS_TOKEN secret with a token that can read all "
+            + f"{ORG} repositories, including private ones."
+        )
+
+
+def write_manifest(repos, stats):
+    content = json.dumps(
+        {
+            "repos": sorted(
+                ({"name": repo["name"], "private": bool(repo.get("private"))} for repo in repos),
+                key=lambda item: item["name"],
+            ),
+            "stats": stats,
+        },
+        indent=2,
+    ) + "\n"
+    write_if_changed(MANIFEST, content)
+
+
+def prune_versions(keep):
+    if not OUT.exists():
+        return
+    for path in OUT.iterdir():
+        if path.is_dir() and path.name != keep:
+            shutil.rmtree(path)
+            print(f"removed {path}")
+
+
 def main():
     if not TOKEN:
         print("GITHUB_TOKEN is required", file=sys.stderr)
@@ -569,8 +573,10 @@ def main():
     start = today - timedelta(days=364)
     start -= timedelta(days=(start.weekday() + 1) % 7)
 
+    previous = load_manifest()
     repos = fetch_repos()
-    names = ", ".join(repo["name"] for repo in repos) or "(none)"
+    check_private_access(previous, repos)
+    names = ", ".join(f"{repo['name']}{' (private)' if repo.get('private') else ''}" for repo in repos) or "(none)"
     print(f"Organization: {ORG}")
     print(f"Repositories: {names}")
 
@@ -621,6 +627,8 @@ def main():
     version_dir = OUT / version
     for name in sorted(generated):
         write_if_changed(version_dir / name, generated[name])
+    prune_versions(version)
+    write_manifest(repos, stats)
     update_readme_assets(version)
 
     print(f"Stats: {stats}")
