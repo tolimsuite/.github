@@ -4,22 +4,22 @@
 <text x="24" y="34" font-size="17" font-weight="700" fill="#1f2328">Languages</text><text x="24" y="54" font-size="11" fill="#59636e">Across all repositories · 全部仓库</text>
 <circle cx="190" cy="170" r="78" fill="none" stroke="#eff2f5" stroke-width="26"/>
 <g transform="rotate(-90 190 170)">
-<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="1.0" stroke-width="26" stroke-dasharray="301.88 188.20" stroke-dashoffset="-0.00"><title>Java: 62.0%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.86" stroke-width="26" stroke-dasharray="174.59 315.50" stroke-dashoffset="-303.88"><title>TypeScript: 36.0%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.72" stroke-width="26" stroke-dasharray="4.92 485.17" stroke-dashoffset="-480.47"><title>CSS: 1.4%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.58" stroke-width="26" stroke-dasharray="0.50 489.59" stroke-dashoffset="-487.39"><title>PLpgSQL: 0.3%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.45" stroke-width="26" stroke-dasharray="0.50 489.59" stroke-dashoffset="-488.64"><title>HTML: 0.1%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.34" stroke-width="26" stroke-dasharray="0.50 489.59" stroke-dashoffset="-489.20"><title>FreeMarker: 0.1%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#59636e" stroke-opacity="1.0" stroke-width="26" stroke-dasharray="0.50 489.59" stroke-dashoffset="-489.55"><title>Other: 0.1%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="1.0" stroke-width="26" stroke-dasharray="304.38 185.71" stroke-dashoffset="-0.00"><title>Java: 62.5%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.86" stroke-width="26" stroke-dasharray="172.14 317.95" stroke-dashoffset="-306.38"><title>TypeScript: 35.5%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.72" stroke-width="26" stroke-dasharray="4.81 485.28" stroke-dashoffset="-480.52"><title>CSS: 1.4%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.58" stroke-width="26" stroke-dasharray="0.50 489.59" stroke-dashoffset="-487.33"><title>PLpgSQL: 0.3%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.45" stroke-width="26" stroke-dasharray="0.50 489.59" stroke-dashoffset="-488.56"><title>HTML: 0.1%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#0969da" stroke-opacity="0.34" stroke-width="26" stroke-dasharray="0.50 489.59" stroke-dashoffset="-489.11"><title>JavaScript: 0.1%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#59636e" stroke-opacity="1.0" stroke-width="26" stroke-dasharray="0.50 489.59" stroke-dashoffset="-489.49"><title>Other: 0.1%</title></circle>
 </g>
 <text x="190" y="168" text-anchor="middle" font-size="40" font-weight="700" fill="#1f2328">10</text>
 <text x="190" y="192" text-anchor="middle" font-size="9.5" letter-spacing="1.4" fill="#59636e">LANGUAGES · 语言</text>
 <rect x="350" y="82" width="12" height="12" rx="3" fill="#0969da" fill-opacity="1.0"/>
 <text x="372" y="92" font-size="13" fill="#1f2328">Java</text>
-<text x="960" y="92" text-anchor="end" font-size="12" fill="#59636e">62.0%</text>
+<text x="960" y="92" text-anchor="end" font-size="12" fill="#59636e">62.5%</text>
 <rect x="350" y="108" width="12" height="12" rx="3" fill="#0969da" fill-opacity="0.86"/>
 <text x="372" y="118" font-size="13" fill="#1f2328">TypeScript</text>
-<text x="960" y="118" text-anchor="end" font-size="12" fill="#59636e">36.0%</text>
+<text x="960" y="118" text-anchor="end" font-size="12" fill="#59636e">35.5%</text>
 <rect x="350" y="134" width="12" height="12" rx="3" fill="#0969da" fill-opacity="0.72"/>
 <text x="372" y="144" font-size="13" fill="#1f2328">CSS</text>
 <text x="960" y="144" text-anchor="end" font-size="12" fill="#59636e">1.4%</text>
@@ -30,7 +30,7 @@
 <text x="372" y="196" font-size="13" fill="#1f2328">HTML</text>
 <text x="960" y="196" text-anchor="end" font-size="12" fill="#59636e">0.1%</text>
 <rect x="350" y="212" width="12" height="12" rx="3" fill="#0969da" fill-opacity="0.34"/>
-<text x="372" y="222" font-size="13" fill="#1f2328">FreeMarker</text>
+<text x="372" y="222" font-size="13" fill="#1f2328">JavaScript</text>
 <text x="960" y="222" text-anchor="end" font-size="12" fill="#59636e">0.1%</text>
 <rect x="350" y="238" width="12" height="12" rx="3" fill="#59636e" fill-opacity="1.0"/>
 <text x="372" y="248" font-size="13" fill="#1f2328">Other</text>
