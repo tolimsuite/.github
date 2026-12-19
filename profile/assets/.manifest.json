@@ -2,7 +2,11 @@
   "repos": [
     {
       "name": "BrainID",
-      "private": true
+      "private": false
+    },
+    {
+      "name": "Heart",
+      "private": false
     },
     {
       "name": "Pudans",
@@ -22,9 +26,9 @@
     }
   ],
   "stats": {
-    "repos": 5,
-    "commits": 1480,
-    "languages": 10,
+    "repos": 6,
+    "commits": 1652,
+    "languages": 12,
     "contributors": 2
   }
 }
