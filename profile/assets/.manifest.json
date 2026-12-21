@@ -2,7 +2,7 @@
   "repos": [
     {
       "name": "BrainID",
-      "private": false
+      "private": true
     },
     {
       "name": "Heart",
@@ -27,7 +27,7 @@
   ],
   "stats": {
     "repos": 6,
-    "commits": 1652,
+    "commits": 1723,
     "languages": 12,
     "contributors": 2
   }
