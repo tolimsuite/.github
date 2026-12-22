@@ -9,6 +9,10 @@
       "private": false
     },
     {
+      "name": "Insight",
+      "private": false
+    },
+    {
       "name": "Pudans",
       "private": false
     },
@@ -26,9 +30,9 @@
     }
   ],
   "stats": {
-    "repos": 6,
-    "commits": 1723,
-    "languages": 12,
+    "repos": 7,
+    "commits": 1808,
+    "languages": 15,
     "contributors": 2
   }
 }
