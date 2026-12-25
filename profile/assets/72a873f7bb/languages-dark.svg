@@ -4,13 +4,13 @@
 <text x="24" y="34" font-size="17" font-weight="700" fill="#e6edf3">Languages</text><text x="24" y="54" font-size="11" fill="#9198a1">Across all repositories · 全部仓库</text>
 <circle cx="190" cy="170" r="78" fill="none" stroke="#161b22" stroke-width="26"/>
 <g transform="rotate(-90 190 170)">
-<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="1.0" stroke-width="26" stroke-dasharray="229.78 260.31" stroke-dashoffset="-0.00"><title>Java: 47.3%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.86" stroke-width="26" stroke-dasharray="166.63 323.46" stroke-dashoffset="-231.78"><title>TypeScript: 34.4%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.72" stroke-width="26" stroke-dasharray="43.75 446.33" stroke-dashoffset="-400.40"><title>Rust: 9.3%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.58" stroke-width="26" stroke-dasharray="16.46 473.63" stroke-dashoffset="-446.16"><title>Python: 3.8%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.45" stroke-width="26" stroke-dasharray="15.17 474.92" stroke-dashoffset="-464.62"><title>CSS: 3.5%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.34" stroke-width="26" stroke-dasharray="3.57 486.52" stroke-dashoffset="-481.79"><title>JavaScript: 1.1%</title></circle>
-<circle cx="190" cy="170" r="78" fill="none" stroke="#9198a1" stroke-opacity="1.0" stroke-width="26" stroke-dasharray="0.73 489.36" stroke-dashoffset="-487.36"><title>Other: 0.6%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="1.0" stroke-width="26" stroke-dasharray="229.80 260.28" stroke-dashoffset="-0.00"><title>Java: 47.3%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.86" stroke-width="26" stroke-dasharray="166.74 323.35" stroke-dashoffset="-231.80"><title>TypeScript: 34.4%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.72" stroke-width="26" stroke-dasharray="43.65 446.44" stroke-dashoffset="-400.54"><title>Rust: 9.3%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.58" stroke-width="26" stroke-dasharray="16.42 473.67" stroke-dashoffset="-446.19"><title>Python: 3.8%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.45" stroke-width="26" stroke-dasharray="15.26 474.83" stroke-dashoffset="-464.61"><title>CSS: 3.5%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#4493f8" stroke-opacity="0.34" stroke-width="26" stroke-dasharray="3.56 486.53" stroke-dashoffset="-481.87"><title>JavaScript: 1.1%</title></circle>
+<circle cx="190" cy="170" r="78" fill="none" stroke="#9198a1" stroke-opacity="1.0" stroke-width="26" stroke-dasharray="0.66 489.43" stroke-dashoffset="-487.43"><title>Other: 0.5%</title></circle>
 </g>
 <text x="190" y="168" text-anchor="middle" font-size="40" font-weight="700" fill="#e6edf3">14</text>
 <text x="190" y="192" text-anchor="middle" font-size="9.5" letter-spacing="1.4" fill="#9198a1">LANGUAGES · 语言</text>
@@ -34,5 +34,5 @@
 <text x="960" y="222" text-anchor="end" font-size="12" fill="#9198a1">1.1%</text>
 <rect x="350" y="238" width="12" height="12" rx="3" fill="#9198a1" fill-opacity="1.0"/>
 <text x="372" y="248" font-size="13" fill="#e6edf3">Other</text>
-<text x="960" y="248" text-anchor="end" font-size="12" fill="#9198a1">0.6%</text>
+<text x="960" y="248" text-anchor="end" font-size="12" fill="#9198a1">0.5%</text>
 </svg>
