@@ -21,6 +21,10 @@
       "private": false
     },
     {
+      "name": "String-Bag",
+      "private": false
+    },
+    {
       "name": "cuckoo4j",
       "private": false
     },
@@ -30,8 +34,8 @@
     }
   ],
   "stats": {
-    "repos": 7,
-    "commits": 2043,
+    "repos": 8,
+    "commits": 2113,
     "languages": 15,
     "contributors": 2
   }
