@@ -16,6 +16,7 @@
 <text x="680.5" y="72" text-anchor="middle" font-size="10" fill="#9198a1">Oct</text>
 <text x="750.5" y="72" text-anchor="middle" font-size="10" fill="#9198a1">Nov</text>
 <text x="806.5" y="72" text-anchor="middle" font-size="10" fill="#9198a1">Dec</text>
+<text x="862.5" y="72" text-anchor="middle" font-size="10" fill="#9198a1">Jan</text>
 <text x="117" y="106" text-anchor="end" font-size="10" fill="#9198a1">Mon</text>
 <text x="117" y="134" text-anchor="end" font-size="10" fill="#9198a1">Wed</text>
 <text x="117" y="162" text-anchor="end" font-size="10" fill="#9198a1">Fri</text>
@@ -388,7 +389,7 @@
 <rect x="857" y="110" width="11" height="11" rx="3" fill="#58a6ff"><title>2026-12-29: 92 commits</title></rect>
 <rect x="857" y="124" width="11" height="11" rx="3" fill="#58a6ff"><title>2026-12-30: 38 commits</title></rect>
 <rect x="857" y="138" width="11" height="11" rx="3" fill="#58a6ff"><title>2026-12-31: 14 commits</title></rect>
-<rect x="857" y="152" width="11" height="11" rx="3" fill="#161b22"></rect>
+<rect x="857" y="152" width="11" height="11" rx="3" fill="#161b22"><title>2027-01-01: 0 commits</title></rect>
 <rect x="857" y="166" width="11" height="11" rx="3" fill="#161b22"></rect>
 <text x="842" y="204" text-anchor="end" font-size="10" fill="#9198a1">Less</text>
 <rect x="850" y="194" width="11" height="11" rx="3" fill="#161b22"/>
