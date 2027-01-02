@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/a9c4821c1b/hero-dark.svg">
-    <img alt="TOLIM Technologies" src="assets/a9c4821c1b/hero-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/5ae55e7736/hero-dark.svg">
+    <img alt="TOLIM Technologies" src="assets/5ae55e7736/hero-light.svg">
   </picture>
 </p>
 
@@ -15,8 +15,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/a9c4821c1b/stats-dark.svg">
-    <img alt="TOLIM organization statistics" src="assets/a9c4821c1b/stats-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/5ae55e7736/stats-dark.svg">
+    <img alt="TOLIM organization statistics" src="assets/5ae55e7736/stats-light.svg">
   </picture>
 </p>
 
@@ -24,8 +24,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/a9c4821c1b/commit-heatmap-dark.svg">
-    <img alt="Commit activity across TOLIM repositories over the last 12 months" src="assets/a9c4821c1b/commit-heatmap-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/5ae55e7736/commit-heatmap-dark.svg">
+    <img alt="Commit activity across TOLIM repositories over the last 12 months" src="assets/5ae55e7736/commit-heatmap-light.svg">
   </picture>
 </p>
 
@@ -33,8 +33,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/a9c4821c1b/languages-dark.svg">
-    <img alt="Language distribution across TOLIM repositories" src="assets/a9c4821c1b/languages-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/5ae55e7736/languages-dark.svg">
+    <img alt="Language distribution across TOLIM repositories" src="assets/5ae55e7736/languages-light.svg">
   </picture>
 </p>
 
@@ -42,8 +42,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/a9c4821c1b/contributors-dark.svg">
-    <img alt="TOLIM contributors" src="assets/a9c4821c1b/contributors-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/5ae55e7736/contributors-dark.svg">
+    <img alt="TOLIM contributors" src="assets/5ae55e7736/contributors-light.svg">
   </picture>
 </p>
 
